@@ -195,7 +195,7 @@ internal class Day17Solver(string part1Test, string part2Test) : BaseSolver2024<
 
 
 
-    public override string Part1(string[] input)
+    public override string Part1(params string[] input)
     {
         var (a, b, c, commands) = ParseInput(input);
         var shittyElfPc = new BasicComputer(a, b, c, commands);
@@ -226,7 +226,7 @@ internal class Day17Solver(string part1Test, string part2Test) : BaseSolver2024<
         return shittyElfPc.Output.ToArray();
     }
 
-    public override string Part2(string[] input)
+    public override string Part2(params string[] input)
     {
         var (a, b, c, commands) = ParseInput(input);
         //if (a == 2024)

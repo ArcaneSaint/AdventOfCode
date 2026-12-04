@@ -6,7 +6,7 @@ internal partial class Day7Solver(long part1Test = 0, long part2Test = 0) : Base
 {
 
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         Dictionary<string, ushort> gates = new()
         {
@@ -125,7 +125,7 @@ internal partial class Day7Solver(long part1Test = 0, long part2Test = 0) : Base
         return gates;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var aValue = Part1(input);
 

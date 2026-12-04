@@ -4,7 +4,7 @@ namespace AdventOfCode.Solvers.Year2024;
 
 internal class Day2Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2024<long>(2, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var result = 0;
         
@@ -36,7 +36,7 @@ internal class Day2Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return valid && (isIncrease || isDecrease);
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var result = 0;
 

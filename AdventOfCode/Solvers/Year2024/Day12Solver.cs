@@ -181,7 +181,7 @@ internal class Day12Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         Console.CursorVisible = false;
     }
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var map = ParseInput(input);
         var zoneId = 1;
@@ -295,7 +295,7 @@ internal class Day12Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         return map;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var map = ParseInput(input);
         var zoneId = 1;

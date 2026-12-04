@@ -4,12 +4,12 @@ namespace AdventOfCode.Solvers.Year2015;
 
 internal partial class Day12Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2015(12, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         return FindAllNumbers(input[0]).Sum();
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         throw new NotImplementedException();
     }

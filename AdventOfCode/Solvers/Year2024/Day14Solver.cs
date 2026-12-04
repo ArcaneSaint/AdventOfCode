@@ -34,7 +34,7 @@ internal class Day14Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
     }
 
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var width = 101;
         var height = 103;
@@ -103,7 +103,7 @@ internal class Day14Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         return wrapped;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var width = 101;
         var height = 103;

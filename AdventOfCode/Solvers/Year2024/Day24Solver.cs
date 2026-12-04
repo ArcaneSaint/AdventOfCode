@@ -94,7 +94,7 @@ internal class Day24Solver(long part1Test = 0, string part2Test = "") : BaseSolv
         return result;
     }
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var gates = ParseInput(input);
 
@@ -211,7 +211,7 @@ internal class Day24Solver(long part1Test = 0, string part2Test = "") : BaseSolv
             (swap2.Gate1, swap2.Gate2, swap2.Operator,!swap1.IsSwapped, swap1.Gate1, swap1.Gate2, swap1.Operator, !swap2.IsSwapped);
     }
 
-    public override string Part2(string[] input)
+    public override string Part2(params string[] input)
     {
         var gates = ParseInput(input);
         isTest = false;

@@ -4,7 +4,7 @@ namespace AdventOfCode.Solvers.Year2025;
 internal class Day10Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2025<long>(10, part1Test, part2Test)
 {
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var result = 0;
 
@@ -52,7 +52,7 @@ internal class Day10Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         return steps;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var result = 0;
 
@@ -76,90 +76,100 @@ internal class Day10Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
             endState.Add(s.ToInt());
         }
 
-        var machine = new Machine(0)
-        {
-            Joltages = Enumerable.Range(0, endState.Count).Select(x => 0).ToList(),
-        };
-
+        List<List<int>> machineOptions = new List<List<int>>();
         foreach (var option in options)
         {
-            machine.Options.Add(option[1..^1].Split(',').Select(x => x.ToInt()).ToList());
+            machineOptions.Add(option[1..^1].Split(',').Select(x => x.ToInt()).ToList());
         }
 
-        var frontier = new List<Machine>() { machine };
-        var seen = new List<string>();
-        var steps = 0;
+        var machine = new JoltageMachine(endState.Count, machineOptions);
 
+        return machine.JoltageCalc(endState);
+        //[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
 
-        for (int joltageIndex = 0; joltageIndex < endState.Count; ++joltageIndex)
+        // j1 = inputs[5] + inputs[6]
+        // j2 = inputs[1] + inputs[5]
+        // j3 = inputs[2] + inputs[3] + inputs[4]
+        // j4 = inputs[0] + inputs[1] + inputs[3]
+
+    }
+
+    internal class Formula
+    {
+        public List<bool> ListeningInputs { get; set; }
+
+        public int Calculate(List<int> inputs)
         {
-
+            return inputs.Where((i, index) => ListeningInputs[i]).Sum();
         }
 
-        //while (!frontier.Any(x => x.Joltages.SequenceEqual(endState)))
-        //{
-        //    steps++;
-        //    var nextFrontier = frontier.SelectMany(x => x.GetAllJoltagedNeighbours())
-        //        .DistinctBy(machine => String.Join(",", machine.Joltages))
-        //        .Where(machine => !seen.Contains(String.Join(",", machine.Joltages)))
-        //        .ToList();
+    }
 
-        //    frontier.Clear();
-        //    foreach (var next in nextFrontier)
-        //    {
-        //        var ok = true;
-        //        for (int i = 0; i < next.Joltages.Count && ok; i++)
-        //        {
-        //            if (next.Joltages[i] > endState[i])
-        //            {
-        //                ok = false;
-        //            }
-        //        }
-        //        if (ok)
-        //        {
-        //            frontier.Add(next);
-        //        }
+    internal class JoltageMachine
+    {
+        public List<Formula> JoltageFormulae { get; set; }
+        public List<List<int>> Options { get; set; } = new();
 
-        //        seen.Add(String.Join(",", machine.Joltages));
-        //    }
+        private int joltageLength;
+        public JoltageMachine(int joltageLength, List<List<int>> options)
+        {
+            this.Options = options;
+            this.joltageLength = joltageLength;
+            //first initialize the formulae
+            JoltageFormulae = Enumerable.Range(0, joltageLength).Select(x => new Formula()
+            {
+                ListeningInputs = Enumerable.Range(0, Options.Count).Select(x => false).ToList()
+            }).ToList();
+
+            for (var joltageIndex = 0; joltageIndex < joltageLength; joltageIndex++)
+            {
+                //get all options that contains 'joltageIndex'
+                for (int optionIndex = 0; optionIndex < Options.Count; ++optionIndex)
+                {
+                    foreach (var index in Options[optionIndex])
+                    {
+                        //if this option triggers increment on this joltage, set listening
+                        if (index == joltageIndex)
+                        {
+                            JoltageFormulae[joltageIndex].ListeningInputs[optionIndex] = true;
+                        }
+                    }
+                }
+
+            }
+        }
+
+        public int JoltageCalc(List<int> target)
+        {
+            var form = JoltageFormulae[0];
+            var largestNumber = target.Max();
+            var input = new List<int>();
+            for (int i = 0; i < target.Count; ++i)
+            {
+                input.Add(0);
+            }
+
+            for (int n = 1; n < largestNumber; ++n)
+            {
+
+            }
+
+            //var n = form.Calculate(new List<int> { 1, 0, 0 });
 
 
-        //}
-
-
-        return steps;
+            return 0;
+        }
     }
 
     internal class Machine
     {
         public int State { get; set; }
-        public List<int> Joltages { get; set; }
 
         public List<List<int>> Options { get; set; } = new();
 
         public Machine(int state)
         {
             State = state;
-        }
-
-        public List<Machine> GetAllJoltagedNeighbours()
-        {
-            var result = new List<Machine>();
-            foreach (var option in Options)
-            {
-                var nextJoltages = Joltages.Select(x => x).ToList();
-                foreach (var index in option)
-                {
-                    nextJoltages[index]++;
-                }
-                var nextMachine = new Machine(0)
-                {
-                    Joltages = nextJoltages,
-                    Options = Options
-                };
-                result.Add(nextMachine);
-            }
-            return result;
         }
 
 

@@ -2,7 +2,7 @@
 
 internal class Day4Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2024<long>(4, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var data = new char[input.Length, input[0].Length];
 
@@ -138,7 +138,7 @@ internal class Day4Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return false;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var data = new char[input.Length, input[0].Length];
 

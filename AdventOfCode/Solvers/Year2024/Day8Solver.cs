@@ -13,7 +13,7 @@ internal class Day8Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
     }
 
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var locations = new List<(int Row, int Col)>();
         var (nodes, height, width) = ParseInput(input);
@@ -40,7 +40,7 @@ internal class Day8Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
     }
 
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var locations = new List<(int Row, int Col)>();
         var (nodes, height, width) = ParseInput(input);

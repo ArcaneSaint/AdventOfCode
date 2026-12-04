@@ -209,7 +209,7 @@ internal class Day16Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
 
 
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var (tiles, startingPosition, endingPosition) = ParseInput(input);
         //DrawGrid(tiles);
@@ -281,7 +281,7 @@ internal class Day16Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
 
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var (tiles, startingPosition, endingPosition) = ParseInput(input);
         var maxCost = Solve(tiles, startingPosition, endingPosition);

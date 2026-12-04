@@ -1,12 +1,9 @@
 ﻿global using AdventOfCode.Helpers;
-using System.Diagnostics;
-using AdventOfCode.Solvers.Year2015;
 
-
-// See https://aka.ms/new-console-template for more information
 using Year2015 = AdventOfCode.Solvers.Year2015;
 using Year2024 = AdventOfCode.Solvers.Year2024;
 using Year2025 = AdventOfCode.Solvers.Year2025;
+using Year2026 = AdventOfCode.Solvers.Year2026;
 
 
 
@@ -68,4 +65,7 @@ using Year2025 = AdventOfCode.Solvers.Year2025;
 //new Year2025.Day9Solver(50, 24).Solve();
 //new Year2025.Day10Solver(7, 33).Solve();
 
-
+new Year2026.Day01Solver(186276, 193050).Solve();
+new Year2026.Day02Solver(21, 33).Solve();//vrvbvg
+new Year2026.Day03Solver(1, 5).Solve();
+new Year2026.Day04Solver(0, 0).Solve();

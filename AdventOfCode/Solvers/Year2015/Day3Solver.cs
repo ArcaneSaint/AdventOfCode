@@ -4,7 +4,7 @@ namespace AdventOfCode.Solvers.Year2015;
 internal class Day3Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2015(3, part1Test, part2Test)
 {
     private List<(int, int)> visited = [(0, 0)];
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         visited = [];
         var coord = (X: 0, Y: 0);
@@ -24,7 +24,7 @@ internal class Day3Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return visited.Distinct().Count();
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         visited = [(0, 0)];
         var coord = (X: 0, Y: 0);

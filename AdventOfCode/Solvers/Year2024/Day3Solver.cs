@@ -6,7 +6,7 @@ namespace AdventOfCode.Solvers.Year2024;
 
 internal class Day3Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2024<long>(3, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var result = 0;
         foreach (var line in input)
@@ -35,7 +35,7 @@ internal class Day3Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return result;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var result = 0;
         var line = string.Join("", input);

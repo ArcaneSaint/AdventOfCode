@@ -41,7 +41,7 @@ internal class Day23Solver(string part1Test, string part2Test) : BaseSolver2024<
         return result;
     }
 
-    public override string Part1(string[] input)
+    public override string Part1(params string[] input)
     {
         var computers = ParseInput(input);
 
@@ -174,7 +174,7 @@ internal class Day23Solver(string part1Test, string part2Test) : BaseSolver2024<
         }
     }
 
-    public override string Part2(string[] input)
+    public override string Part2(params string[] input)
     {
         connectionsGraph = ParseConnections(input);
 

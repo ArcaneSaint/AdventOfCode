@@ -59,7 +59,7 @@ public abstract class BaseSolver<T1,T2>(int day, int year, T1 part1Test, T2 part
         return (watch.Elapsed, result);
     }
 
-    public abstract T1 Part1(string[] input);
+    public abstract T1 Part1(params string[] input);
 
-    public abstract T2 Part2(string[] input);
+    public abstract T2 Part2(params string[] input);
 }

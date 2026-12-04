@@ -312,7 +312,7 @@ internal class Day15Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
 
     }
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var (tiles, commands) = ParseInput(input);
         var result = 0;
@@ -331,7 +331,7 @@ internal class Day15Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         return result;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var (tiles, commands) = ParseWideInput(input);
         var result = 0;

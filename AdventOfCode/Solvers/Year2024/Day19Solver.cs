@@ -63,7 +63,7 @@ internal class Day19Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         return total;
     }
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var patterns = input[0].Split(',').Select(x => x.Trim()).ToList();
 
@@ -82,7 +82,7 @@ internal class Day19Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         return result;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         cache = new Dictionary<string, long>();
         var towels = input[0].Split(',').Select(x => x.Trim()).ToList();

@@ -3,7 +3,7 @@
 internal class Day1Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2025<long>(1, part1Test, part2Test)
 {
     private int total = 50;
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         total = 50;
         var result = 0;
@@ -51,7 +51,7 @@ internal class Day1Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return countOfZeroes;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         total = 50;
         var result = 0;

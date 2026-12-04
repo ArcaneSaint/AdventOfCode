@@ -12,8 +12,4 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
 	</ItemGroup>
-	
-	<ItemGroup>
-	  <Folder Include="Data\2026\" />
-	</ItemGroup>
 </Project>

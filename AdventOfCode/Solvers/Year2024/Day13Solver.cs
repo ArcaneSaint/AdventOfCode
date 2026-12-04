@@ -97,7 +97,7 @@ internal class Day13Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         return 0;
 
     }
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var machines = ParseInput(input);
         var total = 0L;
@@ -131,7 +131,7 @@ internal class Day13Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         }
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var machines = ParseInput(input, 10000000000000);
         var total = 0L;

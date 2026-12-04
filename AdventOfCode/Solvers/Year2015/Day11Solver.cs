@@ -4,14 +4,14 @@ namespace AdventOfCode.Solvers.Year2015;
 
 internal class Day11Solver(string part1Test, string part2Test) : BaseSolver<string, string>(11, 2015, part1Test, part2Test)
 {
-    public override string Part1(string[] input)
+    public override string Part1(params string[] input)
     {
         var password = input[0];
         password = FindNextValidPassword(password);
         return password;
     }
 
-    public override string Part2(string[] input)
+    public override string Part2(params string[] input)
     {
         var password = input[0];
         password = FindNextValidPassword(password);

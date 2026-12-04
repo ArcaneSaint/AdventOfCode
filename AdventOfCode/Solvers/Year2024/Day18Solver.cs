@@ -91,7 +91,7 @@ internal class Day18Solver(string part1Test, string part2Test) : BaseSolver2024<
         return endingTile.Cost;
     }
 
-    public override string Part1(string[] input)
+    public override string Part1(params string[] input)
     {
         int width, height;
         int bytesToFall = 0;
@@ -117,7 +117,7 @@ internal class Day18Solver(string part1Test, string part2Test) : BaseSolver2024<
         return SolveMaze(tiles, startingTile, endingTile).ToString();
     }
 
-    public override string Part2(string[] input)
+    public override string Part2(params string[] input)
     {
         int width, height;
         var lowestIndex = 0;

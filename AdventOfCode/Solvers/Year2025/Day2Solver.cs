@@ -7,7 +7,7 @@ namespace AdventOfCode.Solvers.Year2025;
 internal class Day2Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2025<long>(2, part1Test, part2Test)
 {
     private string patternToUse;
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         // language=regex
         patternToUse = "^(.*)(\\1)$";
@@ -41,7 +41,7 @@ internal class Day2Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return Regex.IsMatch(value.ToString(), patternToUse);
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         // language=regex
         patternToUse = "^(.*)(\\1)+$";

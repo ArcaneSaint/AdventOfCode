@@ -4,7 +4,7 @@ namespace AdventOfCode.Solvers.Year2015;
 
 internal class Day10Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2015(10, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var interations = Int32.Parse(input[1]);
         var value = input[0];
@@ -16,7 +16,7 @@ internal class Day10Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         return value.Length;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var interations = Int32.Parse(input[1]);
         var value = input[0];

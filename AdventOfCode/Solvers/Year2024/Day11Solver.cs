@@ -4,7 +4,7 @@ internal class Day11Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
 {
     const int NumberOfBlinksPartOne = 25;
     const int NumberOfBlinksPartTwo = 75;
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var data = ParseInput(input[0]);
         for (int i = 0; i < NumberOfBlinksPartOne; ++i)
@@ -58,7 +58,7 @@ internal class Day11Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         Console.WriteLine(String.Join(" ", input));
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var data = ParseInput(input[0]);
         for (int i = 0; i < NumberOfBlinksPartTwo; ++i)

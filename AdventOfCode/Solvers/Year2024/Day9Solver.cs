@@ -10,7 +10,7 @@ internal class Day9Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
     }
 
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var data = BuildDisk(input[0]);
         //Render(data);
@@ -135,7 +135,7 @@ internal class Day9Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         }
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var data = BuildFileDisk(input[0]);
         // var startIndex = 0;

@@ -2,7 +2,7 @@
 
 internal class Day2Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2015(2, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var result = 0;
 
@@ -22,7 +22,7 @@ internal class Day2Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return (dim[0], dim[1], dim[2]);
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var result = 0;
 

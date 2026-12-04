@@ -2,12 +2,12 @@
 
 internal class Day4Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2025<long>(4, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         return GoThroughGrid(input).Count;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var removableTiles = GoThroughGrid(input);
         var total = 0;

@@ -2,7 +2,7 @@
 
 internal class Day6Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2025<long>(6, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var problems = new Dictionary<int, Problem>();
         foreach (var line in input)
@@ -27,7 +27,7 @@ internal class Day6Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return problems.Sum(problem => problem.Value.Solve());
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var problems = new List<Problem>();
         var height = input.Length;

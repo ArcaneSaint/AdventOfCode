@@ -5,7 +5,7 @@ namespace AdventOfCode.Solvers.Year2025;
 internal class Day7Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2025<long>(7, part1Test, part2Test)
 {
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var beamGrid = CreateBeamGrid(input);
         return ProcessBeams(beamGrid, input);
@@ -83,7 +83,7 @@ internal class Day7Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return count;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var timelineGrid = CreateTimelineGrid(input);
         return ProcessTimelines(timelineGrid, input);

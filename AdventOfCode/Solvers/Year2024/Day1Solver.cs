@@ -2,7 +2,7 @@
 
 internal class Day1Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2024<long>(1, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var split = input.SelectMany(x => x.Split(' ').Where(x => !String.IsNullOrWhiteSpace(x))).ToList();
 
@@ -20,7 +20,7 @@ internal class Day1Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
 
     private readonly Dictionary<int, int> _scores = [];
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var split = input.SelectMany(x => x.Split(' ').Where(x => !String.IsNullOrWhiteSpace(x))).ToList();
 

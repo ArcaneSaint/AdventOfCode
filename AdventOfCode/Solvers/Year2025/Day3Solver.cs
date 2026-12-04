@@ -2,7 +2,7 @@
 
 internal class Day3Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2025<long>(3, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         //return input.Sum(line => RecursiveNumber(line, 1));
         return input.Sum(FindBiggestTwoDigitNumber);
@@ -78,7 +78,7 @@ internal class Day3Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return result + RecursiveNumber(remainingInput[largestIndex..], remainingDigits - 1);
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         return input.Sum(line => RecursiveNumber(line, 11));
     }

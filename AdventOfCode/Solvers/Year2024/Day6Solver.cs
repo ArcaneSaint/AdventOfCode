@@ -2,7 +2,7 @@
 
 internal class Day6Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2024<long>(6, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var (spaces, direction, guardPosition) = ParseInput(input);
         //InitDisplay(spaces);
@@ -213,7 +213,7 @@ internal class Day6Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return (spaces, direction, guardPosition);
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var (spaces, direction, guardPosition) = ParseInput(input);
         var searchSpace = GetFullPath((spaces.Clone() as TileType[,])!, direction, guardPosition);

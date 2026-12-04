@@ -7,7 +7,7 @@ internal class Day9Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
 
     Dictionary<string, Location> locations = new();
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         locations = new();
         input.ToList().ForEach(Parse);
@@ -71,7 +71,7 @@ internal class Day9Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
     }
 
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         locations = new();
         input.ToList().ForEach(Parse);

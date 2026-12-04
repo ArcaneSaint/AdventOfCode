@@ -72,7 +72,7 @@ internal class Day22Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         }
     }
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var result = 0L;
         foreach (var line in input)
@@ -92,7 +92,7 @@ internal class Day22Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
     public Dictionary<long, int> TotalPerSequence { get; set; } = new();
     public List<long> SequencesPerGenerator { get; set; } = new();
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var generators = new List<ElfNumberGenerator>();
         foreach (var line in input)

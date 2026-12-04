@@ -37,7 +37,7 @@ internal class Day8Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         circuit2.Boxes.Clear();
     }
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var pairsToCheck = NumberOfPairsToCheck(input);
         var allBoxes = ParseInput(input); int id = 0;
@@ -75,7 +75,7 @@ internal class Day8Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
         return top3[0] * top3[1] * top3[2];
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var pairsToCheck = NumberOfPairsToCheck(input);
         var allBoxes = ParseInput(input); int id = 0;

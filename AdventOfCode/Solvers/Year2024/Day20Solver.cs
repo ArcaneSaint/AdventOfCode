@@ -83,7 +83,7 @@ internal class Day20Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         }
     }
 
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var targetSeconds = 100;
         if (input.Length == 15)
@@ -170,7 +170,7 @@ internal class Day20Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         return Math.Abs(position1.row - position2.row) + Math.Abs(position1.col - position2.col);
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         var distanceToSkip = 20;
         var targetSeconds = 100;

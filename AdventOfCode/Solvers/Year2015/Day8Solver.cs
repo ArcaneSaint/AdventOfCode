@@ -4,7 +4,7 @@ namespace AdventOfCode.Solvers.Year2015;
 
 internal class Day8Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2015(8, part1Test, part2Test)
 {
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         return input.Sum(StringCharacters) - input.Sum(CodeCharacters);
     }
@@ -26,7 +26,7 @@ internal class Day8Solver(long part1Test = 0, long part2Test = 0) : BaseSolver20
     }
 
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         return input.Sum(x => StringCharacters(Encode(x))) - input.Sum(StringCharacters);
     }

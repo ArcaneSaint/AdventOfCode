@@ -83,7 +83,7 @@ internal class Day25Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
 ...#.
 .....
 */
-    public override long Part1(string[] input)
+    public override long Part1(params string[] input)
     {
         var (locks, keys) = ParseInput(input);
 
@@ -111,7 +111,7 @@ internal class Day25Solver(long part1Test = 0, long part2Test = 0) : BaseSolver2
         return result;
     }
 
-    public override long Part2(string[] input)
+    public override long Part2(params string[] input)
     {
         return 0;
     }
