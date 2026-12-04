@@ -22,7 +22,14 @@ public abstract class BaseSolver<T1,T2>(int day, int year, T1 part1Test, T2 part
         TestPart(testInput2 ?? testInput, input2 ?? input, 2, part2Test, Part2);
 
         Console.WriteLine();
-    }
+	}
+
+    public void Visualize(bool isTest = true)
+	{
+		var testInput = DataHelper.GetInput(year, day, true)!;
+		var input = DataHelper.GetInput(year, day)!;
+		Visualize(isTest ? testInput : input);
+	}
 
     private void TestPart<T>(string[] testInput, string[] input, int part, T expectedTest, Func<string[], T> action)
     {
@@ -62,4 +69,8 @@ public abstract class BaseSolver<T1,T2>(int day, int year, T1 part1Test, T2 part
     public abstract T1 Part1(params string[] input);
 
     public abstract T2 Part2(params string[] input);
+    public virtual void Visualize(params string[] input)
+	{
+		Console.WriteLine("Visualization not implemented");
+	}
 }
