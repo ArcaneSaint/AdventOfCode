@@ -7,6 +7,7 @@ namespace AdventOfCode.Solvers;
 public abstract class BaseSolver<T1,T2>(int day, int year, T1 part1Test, T2 part2Test) : ISolver<T1,T2>
 {
     public virtual string? AdditionalInfo { get; protected set; }
+    protected bool IsTest = false;
 
     public void Solve()
     {
@@ -35,10 +36,12 @@ public abstract class BaseSolver<T1,T2>(int day, int year, T1 part1Test, T2 part
     {
         Console.WriteLine($"Part {part}");
 
-        var (totalTimeTest, testResult) = Measure(action, testInput);
+		IsTest = true;
+		var (totalTimeTest, testResult) = Measure(action, testInput);
         Display(totalTimeTest, testResult, "Test", testResult!.Equals(expectedTest) ? ConsoleColor.Green : ConsoleColor.DarkRed);
-
-        var (totalTime, result) = Measure(action, input);
+        
+        IsTest = false;
+		var (totalTime, result) = Measure(action, input);
         Display(totalTime, result, "Result", ConsoleColor.Blue);
     }
 
