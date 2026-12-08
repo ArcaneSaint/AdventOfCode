@@ -71,7 +71,7 @@ using Year2026 = AdventOfCode.Solvers.Year2026;
 //new Year2026.Day04Solver(31, 16).Solve();
 //new Year2026.Day05Solver(4268, 35332647).Solve();
 
-new Year2026.Day06Solver(6, "12,22").Solve();
-new Year2026.Day07Solver("10185,13797", "50,50").Solve();
-new Year2026.Day08Solver("dceacbed", "").Solve();
+//new Year2026.Day06Solver(6, "12,22").Solve();
+//new Year2026.Day07Solver("10185,13797", "50,50").Solve();
+new Year2026.Day08Solver("dceacbed", "edebcaac").Solve();
 
