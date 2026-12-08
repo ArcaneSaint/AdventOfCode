@@ -12,14 +12,14 @@ internal class Day07Solver(string part1Test = "", string part2Test = "") : BaseS
     private interface ILocation
     {
         public string ID { get; set; }
-        public (int X, int Y) Coordinates { get; }
+        public (int X, int Y)? Coordinates { get; }
     }
 
     private class StaticLocation(string id, int x, int y) : ILocation
     {
         public Map Map { get; set; }
         public string ID { get; set; } = id;
-        public (int X, int Y) Coordinates { get; } = (x, y);
+        public (int X, int Y)? Coordinates { get; } = (x, y);
     }
 
     private class BeteenLocation(string id, string locationId1, string locationId2) : ILocation
@@ -28,7 +28,7 @@ internal class Day07Solver(string part1Test = "", string part2Test = "") : BaseS
         public string ID { get; set; } = id;
 
         private (int X, int Y)? coordinates;
-        public (int X, int Y) Coordinates
+        public (int X, int Y)? Coordinates
         {
             get
             {
@@ -36,16 +36,24 @@ internal class Day07Solver(string part1Test = "", string part2Test = "") : BaseS
                 {
                     coordinates = CalculateCoordinates();
                 }
-                return coordinates.Value;
+                return coordinates;
             }
         }
 
-        private (int X, int Y) CalculateCoordinates()
+        private (int X, int Y)? CalculateCoordinates()
         {
             var location1 = Map.Locations.FirstOrDefault(x => x.ID == locationId1);
             var location2 = Map.Locations.FirstOrDefault(x => x.ID == locationId2);
-            return ((location1.Coordinates.X + location2.Coordinates.X) / 2,
-                (location1.Coordinates.Y + location2.Coordinates.Y) / 2);
+            if (location1 == null || location2 == null)
+            {
+                return null;
+            }
+            if (location1.Coordinates == null || location2.Coordinates == null)
+            {
+                return null;
+            }
+            return ((location1.Coordinates.Value.X + location2.Coordinates.Value.X) / 2,
+                (location1.Coordinates.Value.Y + location2.Coordinates.Value.Y) / 2);
         }
     }
     private class OffsetLocation(string id, string locationId, int offsetX, int offsetY) : ILocation
@@ -53,7 +61,7 @@ internal class Day07Solver(string part1Test = "", string part2Test = "") : BaseS
         public Map Map { get; set; }
         public string ID { get; set; } = id;
         private (int X, int Y)? coordinates;
-        public (int X, int Y) Coordinates
+        public (int X, int Y)? Coordinates
         {
             get
             {
@@ -61,14 +69,22 @@ internal class Day07Solver(string part1Test = "", string part2Test = "") : BaseS
                 {
                     coordinates = CalculateCoordinates();
                 }
-                return coordinates.Value;
+                return coordinates;
             }
         }
 
-        private (int X, int Y) CalculateCoordinates()
+        private (int X, int Y)? CalculateCoordinates()
         {
             var location = Map.Locations.FirstOrDefault(x => x.ID == locationId);
-            return (location.Coordinates.X + offsetX, location.Coordinates.Y + offsetY);
+            if (location == null)
+            {
+                return null;
+            }
+            if (location.Coordinates == null)
+            {
+                return null;
+            }
+            return (location.Coordinates.Value.X + offsetX, location.Coordinates.Value.Y + offsetY);
         }
     }
 
@@ -82,7 +98,7 @@ internal class Day07Solver(string part1Test = "", string part2Test = "") : BaseS
         }
 
         var shovel = map.Locations.FirstOrDefault(x => x.ID == "SHOVEL");
-        return $"{shovel.Coordinates.X},{shovel.Coordinates.Y}";
+        return $"{shovel.Coordinates.Value.X},{shovel.Coordinates.Value.Y}";
     }
 
     private ILocation ParseInput(string line, Map map)
@@ -117,7 +133,17 @@ internal class Day07Solver(string part1Test = "", string part2Test = "") : BaseS
             map.Locations.Add(ParseInput(line, map));
         }
 
+        var n = 0;
+        foreach (var x in map.Locations)
+        {
+            if (x.Coordinates != null)
+            {
+                n++;
+            }
+        }
+        Console.WriteLine(n);
+
         var target = map.Locations.FirstOrDefault(x => x.ID == "X");
-        return $"{target.Coordinates.X},{target.Coordinates.Y}";
+        return $"{target.Coordinates.Value.X},{target.Coordinates.Value.Y}";
     }
 }
